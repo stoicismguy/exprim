@@ -1,0 +1,71 @@
+@import "tailwindcss";
+@theme inline {
+  --color-background: white;
+  --color-foreground: var(--color-slate-900);
+  --color-card: white;
+  --color-card-foreground: var(--color-slate-900);
+  --color-primary: var(--color-teal-700);
+  --color-primary-foreground: white;
+  --color-muted: var(--color-slate-100);
+  --color-muted-foreground: var(--color-slate-500);
+  --color-accent: var(--color-slate-100);
+  --color-accent-foreground: var(--color-slate-900);
+  --color-input: var(--color-slate-200);
+  --color-border: var(--color-slate-200);
+  --color-ring: var(--color-teal-600);
+  --color-destructive: var(--color-red-600);
+}
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-slate-50 text-foreground text-sm tabular-nums;
+  }
+  button:not(:disabled),
+  select {
+    cursor: pointer;
+  }
+}
+.wrap {
+  @apply max-w-7xl mx-auto px-4 sm:px-8;
+}
+main > * {
+  min-width: 0;
+}
+main :is(input, select) {
+  @apply rounded-full bg-white w-auto;
+}
+main [data-active="true"] {
+  @apply bg-primary border-primary text-white;
+  color-scheme: dark;
+}
+main select[data-active="true"] + svg {
+  color: white;
+  opacity: 1;
+}
+main option {
+  @apply bg-white text-foreground;
+}
+form [data-slot="native-select-wrapper"] {
+  width: 100%;
+}
+[data-slot="card"] {
+  @apply rounded-2xl;
+}
+[data-slot="table"] :is(th, td) {
+  @apply text-right py-3 px-2 first:text-left first:pl-0 last:pr-0;
+}
+[data-slot="table"] th {
+  @apply text-xs text-muted-foreground bg-slate-50;
+}
+[data-slot="card"] [data-slot="table"] :is(th, td) {
+  @apply px-1 py-4 first:pl-5 last:pr-5;
+}
+[data-slot="table"] th button {
+  @apply text-xs gap-1;
+}
+[data-slot="table"] th svg {
+  width: 13px;
+  height: 13px;
+}

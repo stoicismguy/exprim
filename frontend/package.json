@@ -1,0 +1,24 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "pnpm lint && vite build",
+    "lint": "oxlint src"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "4.1.7",
+    "class-variance-authority": "0.7.1",
+    "cn": "^0.5.2",
+    "lucide-react": "0.511.0",
+    "radix-ui": "^1.9.1",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "recharts": "^3.8.0",
+    "tailwindcss": "4.1.7",
+    "vite": "6.3.5"
+  },
+  "devDependencies": {
+    "oxlint": "^1.99.0"
+  }
+}
